@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User reading preferences and account metadata for cross-device Nahj al-Balaghah synchronization.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1,
+          "description": "User display name shown in account header."
+        },
+        "preferredLang": {
+          "type": "string",
+          "enum": ["ur", "en", "ar", "fa"],
+          "description": "Primary reading language preference."
+        },
+        "preferredFont": {
+          "type": "string",
+          "enum": ["jameel", "noto", "amiri"],
+          "description": "Preferred Urdu/Arabic calligraphy font family."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["blue", "dark"],
+          "description": "Visual theme mode (classic lapis blue or night dark mode)."
+        },
+        "dailyGoal": {
+          "type": "integer",
+          "description": "Daily study goal between 1 and 50 passages."
+        },
+        "encryptionEnabled": {
+          "type": "boolean",
+          "description": "Whether the user has initialized an end-to-end encrypted vault."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "preferredLang",
+        "preferredFont",
+        "themeMode",
+        "dailyGoal",
+        "encryptionEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EncryptedVault": {
+      "title": "EncryptedVault",
+      "description": "Zero-knowledge AES-256-GCM encrypted vault containing user favorites, study progress, notes, and streaks.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID owning this vault."
+        },
+        "algorithm": {
+          "type": "string",
+          "enum": ["AES-256-GCM"],
+          "description": "Symmetric cipher used for client-side encryption."
+        },
+        "kdf": {
+          "type": "string",
+          "enum": ["PBKDF2-SHA256"],
+          "description": "Key derivation function used to derive encryption key."
+        },
+        "iterations": {
+          "type": "integer",
+          "description": "PBKDF2 iteration count (100000 to 600000)."
+        },
+        "salt": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 16,
+          "description": "Base64-encoded random salt."
+        },
+        "iv": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 12,
+          "description": "Base64-encoded AES-GCM initialization vector."
+        },
+        "ciphertext": {
+          "type": "string",
+          "maxLength": 400000,
+          "minLength": 16,
+          "description": "Base64-encoded AES-256-GCM ciphertext of study payload."
+        },
+        "keyCheck": {
+          "type": "string",
+          "maxLength": 256,
+          "minLength": 16,
+          "description": "Encrypted verification token to validate passphrase before decryption."
+        },
+        "entryCount": {
+          "type": "integer",
+          "description": "Count of tracked study entries (0 to 1000)."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Monotonic vault format version (1 to 100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of vault creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest vault sync."
+        }
+      },
+      "required": [
+        "ownerId",
+        "algorithm",
+        "kdf",
+        "iterations",
+        "salt",
+        "iv",
+        "ciphertext",
+        "keyCheck",
+        "entryCount",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user reading preferences and account metadata."
+    },
+    "/users/{userId}/vault/{vaultId}": {
+      "schema": {
+        "$ref": "#/entities/EncryptedVault"
+      },
+      "description": "End-to-end encrypted study vault synced across devices."
+    }
+  }
+}

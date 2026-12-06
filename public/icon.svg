@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#0E3A7E"/>
+  <rect x="36" y="36" width="440" height="440" rx="68" fill="none" stroke="#F5C451" stroke-opacity="0.35" stroke-width="4"/>
+  <!-- Geometric 8-pointed Islamic star (Rub el Hizb) -->
+  <g transform="translate(256 256)" fill="none" stroke="#F5C451" stroke-width="10" stroke-linejoin="round">
+    <rect x="-106" y="-106" width="212" height="212" rx="12"/>
+    <rect x="-106" y="-106" width="212" height="212" rx="12" transform="rotate(45)"/>
+  </g>
+  <!-- Open manuscript motif -->
+  <g transform="translate(256 260)" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 -42 C-24 -56 -56 -56 -78 -42 L-78 44 C-56 32 -24 32 0 46 C24 32 56 32 78 44 L78 -42 C56 -56 24 -56 0 -42 Z"/>
+    <line x1="0" y1="-42" x2="0" y2="46"/>
+  </g>
+</svg>

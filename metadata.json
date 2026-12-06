@@ -1,0 +1,6 @@
+{
+  "name": "Nahj al-Balaghah — Digital Library & Study Archive",
+  "description": "Searchable multilingual archive of Nahj al-Balaghah sermons, letters, and sayings with Urdu Jameel Noori Nastaleeq typography, audio recitation, personalized study tracking, offline PWA support, and end-to-end encrypted cross-device sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
